@@ -38,6 +38,14 @@ partition = "modem"
 [partitions]
 mounted = ["persist"]
 
+# Xiaomi makes /data/extm a per-boot encrypted directory: the phone's init
+# recreates it (rm -rf) at every boot with encryption=Require key=per_boot_ref.
+# Skyward only loads the users' keys, so opening a file under it fails with
+# ENOKEY (os error 126) and a data backup dies partway through. It is scratch
+# space that the next boot rebuilds, so leave it out of backups.
+[backup]
+data_skipped = ["extm"]
+
 # Its stock recovery leaves out libsysutils and libcap, which the
 # recovery's own logd loads, as the 17 Ultra's does.
 [logd]
